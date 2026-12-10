@@ -136,3 +136,12 @@ footer {
 .btn-tiktok { display: inline-flex; align-items: center; gap: 10px; }
 .btn-tiktok i { font-size: 1.15em; }
 .redes i { margin-right: 6px; }
+
+/* Banderas dibujadas con CSS (Windows no muestra los emojis de banderas) */
+.etiqueta { display: inline-flex; align-items: center; gap: 6px; }
+.bandera {
+  display: inline-block; width: 22px; height: 15px; border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+.bandera-ro { background: linear-gradient(90deg, #002b7f 0 33.33%, #fcd116 33.33% 66.66%, #ce1126 66.66%); }
+.bandera-es { background: linear-gradient(180deg, #aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75%); }
