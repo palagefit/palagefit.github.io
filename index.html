@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PalageFit | Raul Palage</title>
+  <meta name="description" content="Raul Palage, natural athlete de 18 años. Gimnasio, disciplina y progreso real.">
+  <meta property="og:title" content="PalageFit | Raul Palage">
+  <meta property="og:description" content="Gimnasio, disciplina y progreso real.">
+  <meta property="og:image" content="https://palagefit.github.io/img/perfil.jpg">
+  <link rel="icon" href="img/perfil.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="#inicio" class="logo">PALAGE<span>FIT</span></a>
+    <nav>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contenido">Contenido</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section id="inicio" class="hero">
+      <div class="hero-texto">
+        <p class="etiqueta">📍 Barcelona · 🇷🇴🇪🇸</p>
+        <h1>Disciplina.<br><span>Progreso real.</span></h1>
+        <p class="sub">Soy Raul, tengo 18 años y llevo 3 años entrenando como <strong>natural athlete</strong>. Aquí comparto mi entrenamiento, lo que he aprendido y la motivación para no fallar.</p>
+        <div class="botones">
+          <a href="https://www.tiktok.com/@palagefit" target="_blank" rel="noopener" class="btn btn-principal">Sígueme en TikTok</a>
+          <a href="#contacto" class="btn btn-secundario">Colaboraciones</a>
+        </div>
+      </div>
+      <div class="hero-foto">
+        <img src="img/perfil.jpg" alt="Raul Palage entrenando en el gimnasio">
+      </div>
+    </section>
+
+    <!-- DATOS -->
+    <section class="datos">
+      <div><strong>3</strong><span>años entrenando</span></div>
+      <div><strong>100%</strong><span>natural</span></div>
+      <div><strong>18</strong><span>años</span></div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi" class="seccion">
+      <h2>Sobre <span>mí</span></h2>
+      <p>Empecé en el gimnasio hace 3 años y desde entonces no he parado. Compagino el entrenamiento con mis estudios, así que sé lo que cuesta ser constante cuando no tienes todo el tiempo del mundo.</p>
+      <p>No vendo atajos: todo lo que ves es fruto de entrenar duro, comer bien y repetirlo cada día. En mi cuenta te enseño el proceso tal y como es.</p>
+    </section>
+
+    <!-- CONTENIDO -->
+    <section id="contenido" class="seccion">
+      <h2>Qué vas a <span>encontrar</span></h2>
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <div class="icono">🏋️</div>
+          <h3>Entrenamientos</h3>
+          <p>Mis rutinas y ejercicios del día a día, con lo que a mí me funciona.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="icono">🔥</div>
+          <h3>Motivación</h3>
+          <p>Vídeos para que no te saltes el entreno, incluso cuando no apetece.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="icono">📈</div>
+          <h3>Progreso</h3>
+          <p>Mi evolución real, sin filtros, y lo que he aprendido por el camino.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="seccion contacto">
+      <h2>Trabajemos <span>juntos</span></h2>
+      <p>¿Eres una marca y quieres colaborar? Escríbeme y te respondo lo antes posible.</p>
+      <a href="mailto:palagefit@gmail.com" class="btn btn-principal">palagefit@gmail.com</a>
+      <div class="redes">
+        <a href="https://www.tiktok.com/@palagefit" target="_blank" rel="noopener">TikTok · @palagefit</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="anio">2026</span> PalageFit · Raul Palage</p>
+  </footer>
+
+  <script>document.getElementById('anio').textContent = new Date().getFullYear();</script>
+</body>
+</html>
