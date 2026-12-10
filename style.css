@@ -197,3 +197,24 @@ button.btn { border: none; font: inherit; font-weight: 700; cursor: pointer; }
 
 /* La foto queda por encima del halo, así la luz no la tiñe */
 .hero-foto img { position: relative; z-index: 6; }
+
+/* Selector de idioma */
+.nav { justify-content: flex-start; }
+.nav .menu { margin-left: auto; }
+.idiomas {
+  display: flex; margin-left: 28px;
+  border: 1px solid var(--gris); border-radius: 8px; overflow: hidden;
+}
+.idiomas button {
+  background: none; border: none; cursor: pointer;
+  padding: 6px 10px; font: inherit; font-size: 0.8rem; font-weight: 700;
+  color: var(--texto-suave); transition: background .2s, color .2s;
+}
+.idiomas button + button { border-left: 1px solid var(--gris); }
+.idiomas button:hover { color: var(--texto); }
+.idiomas button.activo { background: var(--azul); color: #fff; }
+
+@media (max-width: 800px) {
+  .nav .menu { margin-left: 0; }
+  .idiomas { margin-left: auto; margin-right: 18px; }
+}

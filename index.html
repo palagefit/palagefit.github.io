@@ -23,77 +23,82 @@
 
   <header class="nav">
     <a href="#inicio" class="logo">PALAGE<span>FIT</span></a>
+    <nav class="menu">
+      <a href="#sobre-mi" data-i18n="nav.sobre">Sobre mí</a>
+      <a href="#contenido" data-i18n="nav.contenido">Contenido</a>
+      <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
+    </nav>
+    <div class="idiomas" role="group" aria-label="Idioma">
+      <button type="button" data-lang="es" class="activo">ES</button>
+      <button type="button" data-lang="ro">RO</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
     <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <nav class="menu">
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#contenido">Contenido</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
   </header>
 
   <main>
     <!-- INICIO -->
     <section id="inicio" class="hero">
       <div class="hero-texto">
-        <p class="etiqueta">📍 Barcelona · <span class="bandera bandera-ro" title="Rumanía"></span><span class="bandera bandera-es" title="España"></span></p>
-        <h1>Disciplina.<br><span>Progreso real.</span></h1>
-        <p class="sub">Soy Raul, tengo 18 años y llevo 3 años entrenando como <strong>natural athlete</strong>. Aquí comparto mi entrenamiento, lo que he aprendido y la motivación para no fallar.</p>
+        <p class="etiqueta">📍 Barcelona · <span class="bandera bandera-ro" title="România"></span><span class="bandera bandera-es" title="España"></span></p>
+        <h1 data-i18n="hero.titulo">Disciplina.<br><span>Progreso real.</span></h1>
+        <p class="sub" data-i18n="hero.sub">Soy Raul, tengo 18 años y llevo 3 años entrenando como <strong>natural athlete</strong>. Aquí comparto mi entrenamiento, lo que he aprendido y la motivación para no fallar.</p>
         <div class="botones">
-          <a href="https://www.tiktok.com/@palagefit" target="_blank" rel="noopener" class="btn btn-principal btn-tiktok"><i class="fa-brands fa-tiktok"></i> Sígueme en TikTok</a>
-          <a href="#contacto" class="btn btn-secundario">Colaboraciones</a>
+          <a href="https://www.tiktok.com/@palagefit" target="_blank" rel="noopener" class="btn btn-principal btn-tiktok"><i class="fa-brands fa-tiktok"></i> <span data-i18n="hero.tiktok">Sígueme en TikTok</span></a>
+          <a href="#contacto" class="btn btn-secundario" data-i18n="hero.colab">Colaboraciones</a>
         </div>
       </div>
       <div class="hero-foto">
-        <img src="img/perfil.jpg" alt="Raul Palage entrenando en el gimnasio">
+        <img src="img/perfil.jpg" alt="Raul Palage" >
       </div>
     </section>
 
     <!-- DATOS -->
     <section class="datos">
-      <div><strong>3</strong><span>años entrenando</span></div>
-      <div><strong>100%</strong><span>natural</span></div>
-      <div><strong>18</strong><span>años</span></div>
+      <div><strong>3</strong><span data-i18n="datos.anios">años entrenando</span></div>
+      <div><strong>100%</strong><span data-i18n="datos.natural">natural</span></div>
+      <div><strong>18</strong><span data-i18n="datos.edad">años</span></div>
     </section>
 
     <!-- SOBRE MÍ -->
     <section id="sobre-mi" class="seccion">
-      <h2>Sobre <span>mí</span></h2>
-      <p>Empecé en el gimnasio hace 3 años y desde entonces no he parado. Compagino los entrenos con los estudios y el trabajo, así que sé lo que cuesta ser constante cuando no tienes todo el tiempo del mundo.</p>
-      <p>No vendo atajos: todo lo que ves es fruto de entrenar duro, comer bien y repetirlo cada día. En mi cuenta te enseño el proceso tal y como es.</p>
+      <h2 data-i18n="sobre.titulo">Sobre <span>mí</span></h2>
+      <p data-i18n="sobre.p1">Empecé en el gimnasio hace 3 años y desde entonces no he parado. Compagino los entrenos con los estudios y el trabajo, así que sé lo que cuesta ser constante cuando no tienes todo el tiempo del mundo.</p>
+      <p data-i18n="sobre.p2">No vendo atajos: todo lo que ves es fruto de entrenar duro, comer bien y repetirlo cada día. En mi cuenta te enseño el proceso tal y como es.</p>
     </section>
 
     <!-- CONTENIDO -->
     <section id="contenido" class="seccion">
-      <h2>Qué vas a <span>encontrar</span></h2>
+      <h2 data-i18n="contenido.titulo">Qué vas a <span>encontrar</span></h2>
       <div class="tarjetas">
         <article class="tarjeta">
           <div class="icono">🏋️</div>
-          <h3>Entrenamientos</h3>
-          <p>Mis rutinas y ejercicios del día a día, con lo que a mí me funciona.</p>
+          <h3 data-i18n="contenido.t1">Entrenamientos</h3>
+          <p data-i18n="contenido.p1">Mis rutinas y ejercicios del día a día, con lo que a mí me funciona.</p>
         </article>
         <article class="tarjeta">
           <div class="icono">🔥</div>
-          <h3>Motivación</h3>
-          <p>Vídeos para que no te saltes el entreno, incluso cuando no apetece.</p>
+          <h3 data-i18n="contenido.t2">Motivación</h3>
+          <p data-i18n="contenido.p2">Vídeos para que no te saltes el entreno, incluso cuando no apetece.</p>
         </article>
         <article class="tarjeta">
           <div class="icono">📈</div>
-          <h3>Progreso</h3>
-          <p>Mi evolución real, sin filtros, y lo que he aprendido por el camino.</p>
+          <h3 data-i18n="contenido.t3">Progreso</h3>
+          <p data-i18n="contenido.p3">Mi evolución real, sin filtros, y lo que he aprendido por el camino.</p>
         </article>
       </div>
     </section>
 
     <!-- CONTACTO -->
     <section id="contacto" class="seccion contacto">
-      <h2>Trabajemos <span>juntos</span></h2>
-      <p>¿Eres una marca y quieres colaborar? Escríbeme y te respondo lo antes posible.</p>
+      <h2 data-i18n="contacto.titulo">Trabajemos <span>juntos</span></h2>
+      <p data-i18n="contacto.texto">¿Eres una marca y quieres colaborar? Escríbeme y te respondo lo antes posible.</p>
       <p class="correo">palagefit@gmail.com</p>
       <div class="botones botones-contacto">
-        <button type="button" class="btn btn-principal" id="copiar-correo"><i class="fa-regular fa-copy"></i> <span>Copiar correo</span></button>
-        <a href="https://mail.google.com/mail/?view=cm&amp;to=palagefit@gmail.com&amp;su=Colaboraci%C3%B3n%20con%20PalageFit" target="_blank" rel="noopener" class="btn btn-secundario"><i class="fa-solid fa-envelope"></i> Escribir por Gmail</a>
+        <button type="button" class="btn btn-principal" id="copiar-correo"><i class="fa-regular fa-copy"></i> <span data-i18n="contacto.copiar">Copiar correo</span></button>
+        <a href="#" id="enlace-gmail" target="_blank" rel="noopener" class="btn btn-secundario"><i class="fa-solid fa-envelope"></i> <span data-i18n="contacto.gmail">Escribir por Gmail</span></a>
       </div>
       <div class="redes">
         <a href="https://www.tiktok.com/@palagefit" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> @palagefit</a>
@@ -108,7 +113,135 @@
   <script>
     document.getElementById('anio').textContent = new Date().getFullYear();
 
-    // Barra de progreso al hacer scroll
+    // ===== Traducciones =====
+    const textos = {
+      es: {
+        'meta.titulo': 'PalageFit | Raul Palage',
+        'meta.desc': 'Raul Palage, natural athlete de 18 años. Gimnasio, disciplina y progreso real.',
+        'menu.abrir': 'Abrir menú',
+        'nav.sobre': 'Sobre mí',
+        'nav.contenido': 'Contenido',
+        'nav.contacto': 'Contacto',
+        'hero.titulo': 'Disciplina.<br><span>Progreso real.</span>',
+        'hero.sub': 'Soy Raul, tengo 18 años y llevo 3 años entrenando como <strong>natural athlete</strong>. Aquí comparto mi entrenamiento, lo que he aprendido y la motivación para no fallar.',
+        'hero.tiktok': 'Sígueme en TikTok',
+        'hero.colab': 'Colaboraciones',
+        'hero.alt': 'Raul Palage entrenando en el gimnasio',
+        'datos.anios': 'años entrenando',
+        'datos.natural': 'natural',
+        'datos.edad': 'años',
+        'sobre.titulo': 'Sobre <span>mí</span>',
+        'sobre.p1': 'Empecé en el gimnasio hace 3 años y desde entonces no he parado. Compagino los entrenos con los estudios y el trabajo, así que sé lo que cuesta ser constante cuando no tienes todo el tiempo del mundo.',
+        'sobre.p2': 'No vendo atajos: todo lo que ves es fruto de entrenar duro, comer bien y repetirlo cada día. En mi cuenta te enseño el proceso tal y como es.',
+        'contenido.titulo': 'Qué vas a <span>encontrar</span>',
+        'contenido.t1': 'Entrenamientos',
+        'contenido.p1': 'Mis rutinas y ejercicios del día a día, con lo que a mí me funciona.',
+        'contenido.t2': 'Motivación',
+        'contenido.p2': 'Vídeos para que no te saltes el entreno, incluso cuando no apetece.',
+        'contenido.t3': 'Progreso',
+        'contenido.p3': 'Mi evolución real, sin filtros, y lo que he aprendido por el camino.',
+        'contacto.titulo': 'Trabajemos <span>juntos</span>',
+        'contacto.texto': '¿Eres una marca y quieres colaborar? Escríbeme y te respondo lo antes posible.',
+        'contacto.copiar': 'Copiar correo',
+        'contacto.copiado': '¡Copiado!',
+        'contacto.gmail': 'Escribir por Gmail',
+        'contacto.asunto': 'Colaboración con PalageFit'
+      },
+      ro: {
+        'meta.titulo': 'PalageFit | Raul Palage',
+        'meta.desc': 'Raul Palage, natural athlete de 18 ani. Sală, disciplină și progres real.',
+        'menu.abrir': 'Deschide meniul',
+        'nav.sobre': 'Despre mine',
+        'nav.contenido': 'Conținut',
+        'nav.contacto': 'Contact',
+        'hero.titulo': 'Disciplină.<br><span>Progres real.</span>',
+        'hero.sub': 'Sunt Raul, am 18 ani și mă antrenez de 3 ani ca <strong>natural athlete</strong>. Aici împărtășesc antrenamentele mele, ce am învățat și motivația ca să nu renunți.',
+        'hero.tiktok': 'Urmărește-mă pe TikTok',
+        'hero.colab': 'Colaborări',
+        'hero.alt': 'Raul Palage antrenându-se la sală',
+        'datos.anios': 'ani de antrenament',
+        'datos.natural': 'natural',
+        'datos.edad': 'ani',
+        'sobre.titulo': 'Despre <span>mine</span>',
+        'sobre.p1': 'Am început la sală acum 3 ani și de atunci nu m-am oprit. Îmbin antrenamentele cu studiile și munca, așa că știu cât de greu e să fii constant când nu ai tot timpul din lume.',
+        'sobre.p2': 'Nu vând scurtături: tot ce vezi este rezultatul antrenamentelor grele, al alimentației corecte și al repetării zi de zi. Pe contul meu îți arăt procesul exact așa cum este.',
+        'contenido.titulo': 'Ce vei <span>găsi</span>',
+        'contenido.t1': 'Antrenamente',
+        'contenido.p1': 'Rutinele și exercițiile mele de zi cu zi, cu ce funcționează pentru mine.',
+        'contenido.t2': 'Motivație',
+        'contenido.p2': 'Videoclipuri ca să nu sari peste antrenament, chiar și când nu ai chef.',
+        'contenido.t3': 'Progres',
+        'contenido.p3': 'Evoluția mea reală, fără filtre, și ce am învățat pe parcurs.',
+        'contacto.titulo': 'Hai să lucrăm <span>împreună</span>',
+        'contacto.texto': 'Ești un brand și vrei să colaborăm? Scrie-mi și îți răspund cât mai repede.',
+        'contacto.copiar': 'Copiază e-mailul',
+        'contacto.copiado': 'Copiat!',
+        'contacto.gmail': 'Scrie-mi pe Gmail',
+        'contacto.asunto': 'Colaborare cu PalageFit'
+      },
+      en: {
+        'meta.titulo': 'PalageFit | Raul Palage',
+        'meta.desc': 'Raul Palage, 18-year-old natural athlete. Gym, discipline and real progress.',
+        'menu.abrir': 'Open menu',
+        'nav.sobre': 'About me',
+        'nav.contenido': 'Content',
+        'nav.contacto': 'Contact',
+        'hero.titulo': 'Discipline.<br><span>Real progress.</span>',
+        'hero.sub': "I'm Raul, I'm 18 and I've been training for 3 years as a <strong>natural athlete</strong>. Here I share my training, what I've learned and the motivation to keep going.",
+        'hero.tiktok': 'Follow me on TikTok',
+        'hero.colab': 'Collaborations',
+        'hero.alt': 'Raul Palage training at the gym',
+        'datos.anios': 'years training',
+        'datos.natural': 'natural',
+        'datos.edad': 'years old',
+        'sobre.titulo': 'About <span>me</span>',
+        'sobre.p1': "I started at the gym 3 years ago and haven't stopped since. I balance training with my studies and work, so I know how hard it is to stay consistent when you don't have all the time in the world.",
+        'sobre.p2': "I don't sell shortcuts: everything you see comes from training hard, eating well and repeating it every day. On my account I show you the process exactly as it is.",
+        'contenido.titulo': "What you'll <span>find</span>",
+        'contenido.t1': 'Workouts',
+        'contenido.p1': 'My day-to-day routines and exercises, with what works for me.',
+        'contenido.t2': 'Motivation',
+        'contenido.p2': "Videos so you don't skip your workout, even when you don't feel like it.",
+        'contenido.t3': 'Progress',
+        'contenido.p3': "My real progress, no filters, and what I've learned along the way.",
+        'contacto.titulo': "Let's work <span>together</span>",
+        'contacto.texto': "Are you a brand and want to collaborate? Write to me and I'll get back to you as soon as possible.",
+        'contacto.copiar': 'Copy email',
+        'contacto.copiado': 'Copied!',
+        'contacto.gmail': 'Write via Gmail',
+        'contacto.asunto': 'Collaboration with PalageFit'
+      }
+    };
+
+    let idioma = 'es';
+    const t = clave => textos[idioma][clave];
+
+    function cambiarIdioma(nuevo) {
+      if (!textos[nuevo]) nuevo = 'es';
+      idioma = nuevo;
+      document.documentElement.lang = nuevo;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.innerHTML = t(el.dataset.i18n);
+      });
+      document.title = t('meta.titulo');
+      document.querySelector('meta[name="description"]').content = t('meta.desc');
+      document.querySelector('.hero-foto img').alt = t('hero.alt');
+      document.querySelector('.menu-btn').setAttribute('aria-label', t('menu.abrir'));
+      document.getElementById('enlace-gmail').href =
+        'https://mail.google.com/mail/?view=cm&to=palagefit@gmail.com&su=' + encodeURIComponent(t('contacto.asunto'));
+      document.querySelectorAll('.idiomas button').forEach(b =>
+        b.classList.toggle('activo', b.dataset.lang === nuevo));
+      try { localStorage.setItem('idioma', nuevo); } catch (e) {}
+    }
+
+    document.querySelectorAll('.idiomas button').forEach(b =>
+      b.addEventListener('click', () => cambiarIdioma(b.dataset.lang)));
+
+    let guardado = 'es';
+    try { guardado = localStorage.getItem('idioma') || 'es'; } catch (e) {}
+    cambiarIdioma(guardado);
+
+    // ===== Barra de progreso al hacer scroll =====
     const barra = document.querySelector('.barra-progreso');
     const actualizarBarra = () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
@@ -118,7 +251,7 @@
     window.addEventListener('resize', actualizarBarra);
     actualizarBarra();
 
-    // Luz azul que sigue al ratón (solo con ratón, no en móvil)
+    // ===== Luz azul que sigue al ratón (solo con ratón, no en móvil) =====
     const luz = document.querySelector('.luz-raton');
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       window.addEventListener('mousemove', e => {
@@ -129,20 +262,20 @@
       document.addEventListener('mouseleave', () => { luz.style.opacity = 0; });
     }
 
-    // Copiar correo
+    // ===== Copiar correo =====
     const btnCopiar = document.getElementById('copiar-correo');
     btnCopiar.addEventListener('click', async () => {
       const texto = btnCopiar.querySelector('span');
       try {
         await navigator.clipboard.writeText('palagefit@gmail.com');
-        texto.textContent = '¡Copiado!';
+        texto.textContent = t('contacto.copiado');
       } catch (e) {
         texto.textContent = 'palagefit@gmail.com';
       }
-      setTimeout(() => { texto.textContent = 'Copiar correo'; }, 2000);
+      setTimeout(() => { texto.textContent = t('contacto.copiar'); }, 2000);
     });
 
-    // Menú desplegable en móvil
+    // ===== Menú desplegable en móvil =====
     const menuBtn = document.querySelector('.menu-btn');
     const menu = document.querySelector('.menu');
     menuBtn.addEventListener('click', () => {
