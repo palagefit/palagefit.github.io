@@ -242,7 +242,6 @@
 
     // ===== Contadores animados =====
     const contadores = document.querySelectorAll('.contador');
-    const sinAnimacion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function animarContador(el) {
       const final = Number(el.dataset.valor);
       const sufijo = el.dataset.sufijo || '';
@@ -256,7 +255,7 @@
       };
       requestAnimationFrame(paso);
     }
-    if (!sinAnimacion && 'IntersectionObserver' in window) {
+    if ('IntersectionObserver' in window) {
       contadores.forEach(el => { el.textContent = '0' + (el.dataset.sufijo || ''); });
       const observador = new IntersectionObserver(entradas => {
         entradas.forEach(entrada => {
