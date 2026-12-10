@@ -188,15 +188,7 @@ button.btn { border: none; font: inherit; font-weight: 700; cursor: pointer; }
   transform: scaleX(0); transform-origin: left;
 }
 
-/* Luz azul que sigue al ratón */
-.luz-raton {
-  position: fixed; inset: 0; z-index: 5; pointer-events: none;
-  opacity: 0; transition: opacity .3s;
-  background: radial-gradient(260px circle at var(--x, -500px) var(--y, -500px), rgba(30, 123, 255, 0.10), transparent 70%);
-}
 
-/* La foto queda por encima del halo, así la luz no la tiñe */
-.hero-foto img { position: relative; z-index: 6; }
 
 /* Selector de idioma */
 .nav { justify-content: flex-start; }

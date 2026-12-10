@@ -19,7 +19,6 @@
 </head>
 <body>
   <div class="barra-progreso" aria-hidden="true"></div>
-  <div class="luz-raton" aria-hidden="true"></div>
 
   <header class="nav">
     <a href="#inicio" class="logo">PALAGE<span>FIT</span></a>
@@ -279,17 +278,6 @@
     window.addEventListener('scroll', actualizarBarra, { passive: true });
     window.addEventListener('resize', actualizarBarra);
     actualizarBarra();
-
-    // ===== Luz azul que sigue al ratón (solo con ratón, no en móvil) =====
-    const luz = document.querySelector('.luz-raton');
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      window.addEventListener('mousemove', e => {
-        luz.style.setProperty('--x', e.clientX + 'px');
-        luz.style.setProperty('--y', e.clientY + 'px');
-        luz.style.opacity = 1;
-      });
-      document.addEventListener('mouseleave', () => { luz.style.opacity = 0; });
-    }
 
     // ===== Copiar correo =====
     const btnCopiar = document.getElementById('copiar-correo');
