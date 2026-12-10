@@ -173,3 +173,9 @@ footer {
     border-top: 1px solid var(--gris);
   }
 }
+
+/* Contacto: correo visible + botones */
+.contacto > p.correo { font-size: 1.3rem; font-weight: 700; color: var(--texto); margin-bottom: 20px; }
+.botones-contacto { justify-content: center; }
+button.btn { border: none; font: inherit; font-weight: 700; cursor: pointer; }
+.botones-contacto .btn { display: inline-flex; align-items: center; gap: 8px; }

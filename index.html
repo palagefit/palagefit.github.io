@@ -86,7 +86,11 @@
     <section id="contacto" class="seccion contacto">
       <h2>Trabajemos <span>juntos</span></h2>
       <p>¿Eres una marca y quieres colaborar? Escríbeme y te respondo lo antes posible.</p>
-      <a href="mailto:palagefit@gmail.com" class="btn btn-principal">palagefit@gmail.com</a>
+      <p class="correo">palagefit@gmail.com</p>
+      <div class="botones botones-contacto">
+        <button type="button" class="btn btn-principal" id="copiar-correo"><i class="fa-regular fa-copy"></i> <span>Copiar correo</span></button>
+        <a href="https://mail.google.com/mail/?view=cm&amp;to=palagefit@gmail.com&amp;su=Colaboraci%C3%B3n%20con%20PalageFit" target="_blank" rel="noopener" class="btn btn-secundario"><i class="fa-solid fa-envelope"></i> Escribir por Gmail</a>
+      </div>
       <div class="redes">
         <a href="https://www.tiktok.com/@palagefit" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> @palagefit</a>
       </div>
@@ -99,6 +103,19 @@
 
   <script>
     document.getElementById('anio').textContent = new Date().getFullYear();
+
+    // Copiar correo
+    const btnCopiar = document.getElementById('copiar-correo');
+    btnCopiar.addEventListener('click', async () => {
+      const texto = btnCopiar.querySelector('span');
+      try {
+        await navigator.clipboard.writeText('palagefit@gmail.com');
+        texto.textContent = '¡Copiado!';
+      } catch (e) {
+        texto.textContent = 'palagefit@gmail.com';
+      }
+      setTimeout(() => { texto.textContent = 'Copiar correo'; }, 2000);
+    });
 
     // Menú desplegable en móvil
     const menuBtn = document.querySelector('.menu-btn');
