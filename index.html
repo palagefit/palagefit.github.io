@@ -57,9 +57,9 @@
 
     <!-- DATOS -->
     <section class="datos">
-      <div><strong>3</strong><span data-i18n="datos.anios">años entrenando</span></div>
-      <div><strong>100%</strong><span data-i18n="datos.natural">natural</span></div>
-      <div><strong>18</strong><span data-i18n="datos.edad">años</span></div>
+      <div><strong class="contador" data-valor="3">3</strong><span data-i18n="datos.anios">años entrenando</span></div>
+      <div><strong class="contador" data-valor="100" data-sufijo="%">100%</strong><span data-i18n="datos.natural">natural</span></div>
+      <div><strong class="contador" data-valor="18">18</strong><span data-i18n="datos.edad">años</span></div>
     </section>
 
     <!-- SOBRE MÍ -->
@@ -240,6 +240,35 @@
     let guardado = 'es';
     try { guardado = localStorage.getItem('idioma') || 'es'; } catch (e) {}
     cambiarIdioma(guardado);
+
+    // ===== Contadores animados =====
+    const contadores = document.querySelectorAll('.contador');
+    const sinAnimacion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function animarContador(el) {
+      const final = Number(el.dataset.valor);
+      const sufijo = el.dataset.sufijo || '';
+      const duracion = 1600;
+      const inicio = performance.now();
+      const paso = ahora => {
+        const avance = Math.min((ahora - inicio) / duracion, 1);
+        const suavizado = 1 - Math.pow(1 - avance, 3);
+        el.textContent = Math.round(final * suavizado) + sufijo;
+        if (avance < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }
+    if (!sinAnimacion && 'IntersectionObserver' in window) {
+      contadores.forEach(el => { el.textContent = '0' + (el.dataset.sufijo || ''); });
+      const observador = new IntersectionObserver(entradas => {
+        entradas.forEach(entrada => {
+          if (entrada.isIntersecting) {
+            animarContador(entrada.target);
+            observador.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.6 });
+      contadores.forEach(el => observador.observe(el));
+    }
 
     // ===== Barra de progreso al hacer scroll =====
     const barra = document.querySelector('.barra-progreso');
