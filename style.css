@@ -118,7 +118,6 @@ footer {
 
 /* MÓVIL */
 @media (max-width: 800px) {
-  .nav nav a { margin-left: 16px; font-size: 0.85rem; }
   .hero { grid-template-columns: 1fr; text-align: center; padding-top: 40px; min-height: auto; }
   .hero-foto { order: -1; }
   .hero-foto img { width: 230px; }
@@ -127,10 +126,7 @@ footer {
   .tarjetas { grid-template-columns: 1fr; }
   .datos strong { font-size: 2.3rem; }
 }
-@media (max-width: 480px) {
-  .nav { flex-direction: column; gap: 8px; }
-  .nav nav a:first-child { margin-left: 0; }
-}
+
 
 /* Botón TikTok con logo */
 .btn-tiktok { display: inline-flex; align-items: center; gap: 10px; }
@@ -145,3 +141,35 @@ footer {
 }
 .bandera-ro { background: linear-gradient(90deg, #002b7f 0 33.33%, #fcd116 33.33% 66.66%, #ce1126 66.66%); }
 .bandera-es { background: linear-gradient(180deg, #aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75%); }
+
+/* Menú desplegable (solo móvil) */
+.menu-btn {
+  display: none; background: none; border: none; cursor: pointer;
+  width: 32px; height: 24px; position: relative; padding: 0;
+}
+.menu-btn span {
+  position: absolute; left: 0; width: 100%; height: 3px; border-radius: 2px;
+  background: var(--texto); transition: transform .25s, opacity .25s, top .25s;
+}
+.menu-btn span:nth-child(1) { top: 0; }
+.menu-btn span:nth-child(2) { top: 10.5px; }
+.menu-btn span:nth-child(3) { top: 21px; }
+.menu-btn.abierto span:nth-child(1) { top: 10.5px; transform: rotate(45deg); }
+.menu-btn.abierto span:nth-child(2) { opacity: 0; }
+.menu-btn.abierto span:nth-child(3) { top: 10.5px; transform: rotate(-45deg); }
+
+@media (max-width: 800px) {
+  .menu-btn { display: block; }
+  .nav .menu {
+    position: absolute; top: 100%; left: 0; right: 0;
+    display: flex; flex-direction: column;
+    background: rgba(10, 12, 16, 0.97);
+    border-bottom: 1px solid var(--gris);
+    max-height: 0; overflow: hidden; transition: max-height .3s ease;
+  }
+  .nav .menu.abierto { max-height: 300px; }
+  .nav .menu a {
+    margin: 0; padding: 16px 6%; font-size: 1.05rem; color: var(--texto);
+    border-top: 1px solid var(--gris);
+  }
+}

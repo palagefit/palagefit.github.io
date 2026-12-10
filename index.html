@@ -19,7 +19,10 @@
 
   <header class="nav">
     <a href="#inicio" class="logo">PALAGE<span>FIT</span></a>
-    <nav>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu">
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#contenido">Contenido</a>
       <a href="#contacto">Contacto</a>
@@ -94,6 +97,22 @@
     <p>© <span id="anio">2026</span> PalageFit · Raul Palage</p>
   </footer>
 
-  <script>document.getElementById('anio').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('anio').textContent = new Date().getFullYear();
+
+    // Menú desplegable en móvil
+    const menuBtn = document.querySelector('.menu-btn');
+    const menu = document.querySelector('.menu');
+    menuBtn.addEventListener('click', () => {
+      const abierto = menu.classList.toggle('abierto');
+      menuBtn.classList.toggle('abierto', abierto);
+      menuBtn.setAttribute('aria-expanded', abierto);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('abierto');
+      menuBtn.classList.remove('abierto');
+      menuBtn.setAttribute('aria-expanded', false);
+    }));
+  </script>
 </body>
 </html>
