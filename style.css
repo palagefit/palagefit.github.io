@@ -131,3 +131,8 @@ footer {
   .nav { flex-direction: column; gap: 8px; }
   .nav nav a:first-child { margin-left: 0; }
 }
+
+/* Botón TikTok con logo */
+.btn-tiktok { display: inline-flex; align-items: center; gap: 10px; }
+.btn-tiktok i { font-size: 1.15em; }
+.redes i { margin-right: 6px; }
