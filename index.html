@@ -43,6 +43,10 @@
   <main>
     <!-- INICIO -->
     <section id="inicio" class="hero">
+      <svg class="ecg" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ecg-base" d="M0 60 L70 60 L80 52 L90 60 L100 60 L108 70 L118 15 L128 85 L136 60 L150 60 L165 48 L180 60 L200 60 L270 60 L280 52 L290 60 L300 60 L308 70 L318 15 L328 85 L336 60 L350 60 L365 48 L380 60 L400 60 L470 60 L480 52 L490 60 L500 60 L508 70 L518 15 L528 85 L536 60 L550 60 L565 48 L580 60 L600 60 L670 60 L680 52 L690 60 L700 60 L708 70 L718 15 L728 85 L736 60 L750 60 L765 48 L780 60 L800 60 L870 60 L880 52 L890 60 L900 60 L908 70 L918 15 L928 85 L936 60 L950 60 L965 48 L980 60 L1000 60 L1070 60 L1080 52 L1090 60 L1100 60 L1108 70 L1118 15 L1128 85 L1136 60 L1150 60 L1165 48 L1180 60 L1200 60"/>
+        <path class="ecg-pulso" pathLength="1000" d="M0 60 L70 60 L80 52 L90 60 L100 60 L108 70 L118 15 L128 85 L136 60 L150 60 L165 48 L180 60 L200 60 L270 60 L280 52 L290 60 L300 60 L308 70 L318 15 L328 85 L336 60 L350 60 L365 48 L380 60 L400 60 L470 60 L480 52 L490 60 L500 60 L508 70 L518 15 L528 85 L536 60 L550 60 L565 48 L580 60 L600 60 L670 60 L680 52 L690 60 L700 60 L708 70 L718 15 L728 85 L736 60 L750 60 L765 48 L780 60 L800 60 L870 60 L880 52 L890 60 L900 60 L908 70 L918 15 L928 85 L936 60 L950 60 L965 48 L980 60 L1000 60 L1070 60 L1080 52 L1090 60 L1100 60 L1108 70 L1118 15 L1128 85 L1136 60 L1150 60 L1165 48 L1180 60 L1200 60"/>
+      </svg>
       <div class="hero-texto">
         <p class="etiqueta">📍 Barcelona · <span class="bandera bandera-ro" title="România"></span><span class="bandera bandera-es" title="España"></span></p>
         <h1 data-i18n="hero.titulo"><span class="linea" style="--i:0">Disciplina.</span><span class="linea acento" style="--i:1">Progreso real.</span></h1>
@@ -55,7 +59,8 @@
       <div class="hero-foto">
         <div class="foto-marco">
           <img src="img/perfil.jpg" alt="Raul Palage">
-          <div class="orbita" aria-hidden="true"><span></span><span></span></div>
+          <div class="bisel" aria-hidden="true"></div>
+          <div class="orbita-iconos" aria-hidden="true"><span class="oi" style="left:50.00%;top:0.00%"><i class="fa-solid fa-dumbbell"></i></span><span class="oi" style="left:97.55%;top:34.55%"><i class="fa-solid fa-heart-pulse"></i></span><span class="oi" style="left:79.39%;top:90.45%"><i class="fa-solid fa-stopwatch"></i></span><span class="oi" style="left:20.61%;top:90.45%"><i class="fa-solid fa-weight-hanging"></i></span><span class="oi" style="left:2.45%;top:34.55%"><i class="fa-solid fa-fire"></i></span></div>
         </div>
       </div>
     </section>
@@ -102,7 +107,7 @@
     <!-- CONTACTO -->
     <section id="contacto" class="seccion contacto">
       <div class="cta-bloque reveal-cta">
-      <div class="cta-burbujas" aria-hidden="true"><span style="left:8%;top:12%;--dur:7s"></span><span style="left:78%;top:8%;--dur:8s;--delay:1s"></span><span style="left:60%;top:70%;--dur:9s;--delay:.5s"></span><span style="left:20%;top:72%;--dur:6.5s;--delay:1.5s"></span><span style="left:88%;top:55%;--dur:7.5s;--delay:2s"></span></div>
+      <div class="cta-iconos" aria-hidden="true"><i class="fa-solid fa-dumbbell" style="left:6%;top:10%;--giro:-20deg;--dur:9s"></i><i class="fa-solid fa-weight-hanging" style="left:84%;top:8%;--tam:56px;--dur:11s;--delay:-3s"></i><i class="fa-solid fa-heart-pulse" style="left:72%;top:66%;--tam:72px;--giro:12deg;--dur:10s;--delay:-5s"></i><i class="fa-solid fa-stopwatch" style="left:12%;top:68%;--tam:52px;--dur:8s;--delay:-2s"></i></div>
       <h2 data-i18n="contacto.titulo">Trabajemos <span>juntos</span></h2>
       <p data-i18n="contacto.texto">¿Eres una marca y quieres colaborar? Escríbeme y te respondo lo antes posible.</p>
       <p class="correo">palagefit@gmail.com</p>
@@ -339,27 +344,22 @@
       setTimeout(() => { texto.textContent = t('contacto.copiar'); }, 2000);
     });
 
-    // ===== Fondo: partículas y orbes =====
+    // ===== Fondo: material de gimnasio flotando =====
     const fondo = document.querySelector('.fondo');
     const movil = window.innerWidth < 800;
-    const coloresParticula = ['#1e7bff', '#4da3ff', '#9cc9ff'];
-    const nParticulas = movil ? 8 : 20;
-    for (let i = 0; i < nParticulas; i++) {
-      const p = document.createElement('span');
-      p.className = 'particula';
-      p.style.cssText = `left:${(5 + i * (90 / nParticulas)).toFixed(1)}%;top:${10 + (i % 4) * 22}%;` +
-        `background:${coloresParticula[i % 3]};--dur:${(6 + i * 0.4).toFixed(1)}s;--delay:${(i * 0.3).toFixed(1)}s`;
-      fondo.appendChild(p);
-    }
-    const nOrbes = movil ? 4 : 8;
-    for (let i = 0; i < nOrbes; i++) {
-      const o = document.createElement('span');
-      const tam = 60 + i * 20;
-      o.className = 'orbe';
-      o.style.cssText = `width:${tam}px;height:${tam}px;left:${15 + i * (80 / nOrbes)}%;top:${20 + (i % 3) * 25}%;` +
-        `--dur:${12 + i * 2}s;--delay:${(i * 1.5).toFixed(1)}s`;
-      fondo.appendChild(o);
-    }
+    const iconosFit = ['fa-dumbbell', 'fa-weight-hanging', 'fa-heart-pulse', 'fa-stopwatch',
+                       'fa-person-running', 'fa-fire', 'fa-bolt', 'fa-bottle-water'];
+    // Posiciones fijas repartidas por la pantalla (x %, y %, tamaño px)
+    const huecos = [[6,12,34],[88,8,28],[18,46,24],[94,40,38],[4,78,30],[52,6,22],
+                    [70,86,34],[36,92,24],[60,30,20],[80,62,26],[28,24,18],[46,64,22]];
+    huecos.slice(0, movil ? 6 : huecos.length).forEach(([x, y, tam], i) => {
+      const ic = document.createElement('i');
+      ic.className = `fa-solid ${iconosFit[i % iconosFit.length]} icono-fondo`;
+      ic.style.cssText = `left:${x}%;top:${y}%;font-size:${tam}px;` +
+        `--giro:${(i % 2 ? 1 : -1) * (10 + i * 3)}deg;--op:${(0.06 + (i % 3) * 0.025).toFixed(3)};` +
+        `--dur:${9 + (i % 4) * 2}s;--delay:${-i * 1.3}s`;
+      fondo.appendChild(ic);
+    });
 
     // ===== Aparición al hacer scroll (una sola vez) =====
     const aRevelar = document.querySelectorAll('.reveal, .reveal-tarjeta, .reveal-dato, .reveal-cta, .reveal-col');
