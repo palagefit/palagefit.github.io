@@ -56,11 +56,15 @@
           <a href="#contacto" class="btn btn-secundario" data-i18n="hero.colab">Colaboraciones</a>
         </div>
       </div>
-      <div class="hero-foto">
-        <div class="foto-marco">
-          <img src="img/perfil.jpg" alt="Raul Palage">
-          <div class="bisel" aria-hidden="true"></div>
+      <div class="hero-foto" aria-hidden="true">
+        <div class="visual">
+          <div class="onda"></div><div class="onda" style="--i:1"></div><div class="onda" style="--i:2"></div>
+          <div class="bisel"></div>
           <div class="orbita-iconos" aria-hidden="true"><span class="oi" style="left:50.00%;top:0.00%"><i class="fa-solid fa-dumbbell"></i></span><span class="oi" style="left:97.55%;top:34.55%"><i class="fa-solid fa-heart-pulse"></i></span><span class="oi" style="left:79.39%;top:90.45%"><i class="fa-solid fa-stopwatch"></i></span><span class="oi" style="left:20.61%;top:90.45%"><i class="fa-solid fa-weight-hanging"></i></span><span class="oi" style="left:2.45%;top:34.55%"><i class="fa-solid fa-fire"></i></span></div>
+          <div class="nucleo"><i class="fa-solid fa-dumbbell"></i></div>
+          <div class="chip chip-1"><i class="fa-solid fa-fire"></i><span data-i18n="visual.c1">Constancia</span></div>
+          <div class="chip chip-2"><i class="fa-solid fa-bolt"></i><span data-i18n="visual.c2">Fuerza</span></div>
+          <div class="chip chip-3"><i class="fa-solid fa-seedling"></i><span data-i18n="visual.c3">Sin atajos</span></div>
         </div>
       </div>
     </section>
@@ -73,10 +77,18 @@
     </section>
 
     <!-- SOBRE MÍ -->
-    <section id="sobre-mi" class="seccion">
+    <section id="sobre-mi" class="seccion sobre">
+      <div class="sobre-texto">
       <h2 class="reveal" data-i18n="sobre.titulo">Sobre <span>mí</span></h2>
       <p class="reveal" style="--i:1" data-i18n="sobre.p1">Empecé en el gimnasio hace 3 años y desde entonces no he parado. Compagino los entrenos con los estudios y el trabajo, así que sé lo que cuesta ser constante cuando no tienes todo el tiempo del mundo.</p>
       <p class="reveal" style="--i:2" data-i18n="sobre.p2">No vendo atajos: todo lo que ves es fruto de entrenar duro, comer bien y repetirlo cada día. En mi cuenta te enseño el proceso tal y como es.</p>
+      </div>
+      <div class="sobre-foto reveal" style="--i:2">
+        <div class="foto-marco">
+          <img src="img/perfil.jpg" alt="Raul Palage" loading="lazy">
+          <div class="bisel" aria-hidden="true"></div>
+        </div>
+      </div>
     </section>
 
     <!-- CONTENIDO -->
@@ -160,6 +172,9 @@
         'nav.contenido': 'Contenido',
         'nav.contacto': 'Contacto',
         'nav.cta': 'Colabora',
+        'visual.c1': 'Constancia',
+        'visual.c2': 'Fuerza',
+        'visual.c3': 'Sin atajos',
         'contenido.mas': 'Verlo en TikTok',
         'footer.desc': 'Gimnasio, disciplina y progreso real, sin atajos.',
         'footer.navegar': 'Navegar',
@@ -197,6 +212,9 @@
         'nav.contenido': 'Conținut',
         'nav.contacto': 'Contact',
         'nav.cta': 'Colaborează',
+        'visual.c1': 'Constanță',
+        'visual.c2': 'Forță',
+        'visual.c3': 'Fără scurtături',
         'contenido.mas': 'Vezi pe TikTok',
         'footer.desc': 'Sală, disciplină și progres real, fără scurtături.',
         'footer.navegar': 'Navigare',
@@ -234,6 +252,9 @@
         'nav.contenido': 'Content',
         'nav.contacto': 'Contact',
         'nav.cta': 'Collaborate',
+        'visual.c1': 'Consistency',
+        'visual.c2': 'Strength',
+        'visual.c3': 'No shortcuts',
         'contenido.mas': 'Watch on TikTok',
         'footer.desc': 'Gym, discipline and real progress, no shortcuts.',
         'footer.navegar': 'Navigate',
@@ -277,7 +298,7 @@
       });
       document.title = t('meta.titulo');
       document.querySelector('meta[name="description"]').content = t('meta.desc');
-      document.querySelector('.hero-foto img').alt = t('hero.alt');
+      document.querySelector('.sobre-foto img').alt = t('hero.alt');
       document.querySelector('.menu-btn').setAttribute('aria-label', t('menu.abrir'));
       document.getElementById('enlace-gmail').href =
         'https://mail.google.com/mail/?view=cm&to=palagefit@gmail.com&su=' + encodeURIComponent(t('contacto.asunto'));
