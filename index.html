@@ -53,7 +53,10 @@
         </div>
       </div>
       <div class="hero-foto">
-        <img src="img/perfil.jpg" alt="Raul Palage" >
+        <div class="foto-marco">
+          <img src="img/perfil.jpg" alt="Raul Palage">
+          <div class="orbita" aria-hidden="true"><span></span><span></span></div>
+        </div>
       </div>
     </section>
 
@@ -351,7 +354,7 @@
     const nOrbes = movil ? 4 : 8;
     for (let i = 0; i < nOrbes; i++) {
       const o = document.createElement('span');
-      const tam = 20 + i * 10;
+      const tam = 60 + i * 20;
       o.className = 'orbe';
       o.style.cssText = `width:${tam}px;height:${tam}px;left:${15 + i * (80 / nOrbes)}%;top:${20 + (i % 3) * 25}%;` +
         `--dur:${12 + i * 2}s;--delay:${(i * 1.5).toFixed(1)}s`;

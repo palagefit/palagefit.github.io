@@ -1,7 +1,7 @@
 :root {
-  --negro: #0a0c10;
-  --negro-2: #12161d;
-  --gris: #1b212b;
+  --negro: #131a26;
+  --negro-2: #1a2232;
+  --gris: #283246;
   --texto: #e8ecf2;
   --texto-suave: #9aa4b2;
   --azul: #1e7bff;
@@ -14,8 +14,8 @@
   --sharp: cubic-bezier(0.87, 0, 0.13, 1);
 
   /* Cristal */
-  --cristal: rgba(18, 22, 29, 0.55);
-  --borde-cristal: rgba(255, 255, 255, 0.08);
+  --cristal: rgba(30, 40, 58, 0.55);
+  --borde-cristal: rgba(255, 255, 255, 0.1);
   --sombra-azul: 0 8px 32px rgba(30, 123, 255, 0.1);
 }
 
@@ -48,7 +48,7 @@ main, footer { position: relative; z-index: 1; }
 .fondo {
   position: fixed; inset: 0; z-index: 0;
   pointer-events: none; overflow: hidden;
-  background: linear-gradient(135deg, #0a0c10 0%, #0c1526 35%, #0a0c10 65%, #0b1220 100%);
+  background: linear-gradient(135deg, #141c2b 0%, #1a2846 35%, #151d2e 65%, #1a2540 100%);
 }
 .nav { z-index: 10; }
 .particula {
@@ -59,7 +59,7 @@ main, footer { position: relative; z-index: 1; }
 .orbe {
   position: absolute; border-radius: 50%;
   background: radial-gradient(circle, var(--azul), rgba(77, 163, 255, 0.3));
-  filter: blur(15px); opacity: 0.2;
+  filter: blur(30px); opacity: 0.3;
   animation: deriva var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
 }
 @keyframes flota {
@@ -67,9 +67,9 @@ main, footer { position: relative; z-index: 1; }
   50% { transform: translateY(-30px) scale(1.8) rotate(180deg); opacity: 0.8; }
 }
 @keyframes deriva {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
-  33% { transform: translate(50px, -40px) scale(1.3); opacity: 0.4; }
-  66% { transform: translate(-25px, 30px) scale(0.8); opacity: 0.1; }
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  33% { transform: translate(90px, -70px) scale(1.3); opacity: 0.5; }
+  66% { transform: translate(-60px, 50px) scale(0.8); opacity: 0.2; }
 }
 
 /* ===== ANIMACIONES DE ENTRADA (al cargar) ===== */
@@ -87,7 +87,7 @@ main, footer { position: relative; z-index: 1; }
   position: sticky; top: 0; z-index: 10;
   display: flex; justify-content: flex-start; align-items: center;
   padding: 18px 6%;
-  background: rgba(10, 12, 16, 0.75);
+  background: rgba(19, 26, 38, 0.75);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--borde-cristal);
@@ -163,8 +163,33 @@ main, footer { position: relative; z-index: 1; }
   display: flex; justify-content: center;
   animation: desde-derecha 1.2s var(--bouncy) .8s both;
 }
+.foto-marco { position: relative; display: inline-block; width: min(400px, 100%); }
+.foto-marco::before {
+  content: ""; position: absolute; inset: -14px; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, var(--azul-claro) 70deg, transparent 140deg,
+                             transparent 180deg, var(--azul) 250deg, transparent 320deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: gira 6s linear infinite;
+}
+.foto-marco::after {
+  content: ""; position: absolute; inset: -30px; border-radius: 50%; z-index: -1;
+  background: radial-gradient(circle, rgba(30, 123, 255, 0.35), transparent 70%);
+  animation: late 3s ease-in-out infinite;
+}
+@keyframes late { 50% { scale: 1.08; opacity: 0.6; } }
+.orbita {
+  position: absolute; inset: -14px; border-radius: 50%;
+  animation: gira 10s linear infinite reverse; pointer-events: none;
+}
+.orbita span {
+  position: absolute; top: -5px; left: calc(50% - 5px);
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--azul-claro); box-shadow: 0 0 14px 4px rgba(77, 163, 255, 0.7);
+}
+.orbita span:nth-child(2) { top: auto; bottom: -4px; width: 8px; height: 8px; left: calc(50% - 4px); }
 .hero-foto img {
-  width: min(400px, 100%); aspect-ratio: 1; object-fit: cover;
+  display: block; width: 100%; aspect-ratio: 1; object-fit: cover;
   border-radius: 50%;
   border: 4px solid var(--azul);
   box-shadow: 0 0 60px rgba(30, 123, 255, 0.35);
@@ -283,7 +308,7 @@ button.btn-secundario { border: 2px solid rgba(77, 163, 255, 0.35); }
 
 /* ===== FOOTER ===== */
 footer {
-  background: #06080b; border-top: 1px solid var(--borde-cristal);
+  background: #0f1520; border-top: 1px solid var(--borde-cristal);
   padding: 60px 6% 28px; color: var(--texto-suave); font-size: 0.95rem;
 }
 .footer-columnas {
@@ -363,7 +388,7 @@ footer {
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; text-align: center; padding-top: 40px; min-height: auto; }
   .hero-foto { order: -1; }
-  .hero-foto img { width: 230px; }
+  .foto-marco { width: 230px; }
   .hero h1 .linea { margin: 0 auto; }
   .sub { margin-left: auto; margin-right: auto; }
   .botones { justify-content: center; }
@@ -405,7 +430,7 @@ footer {
   .nav .menu {
     position: absolute; top: 100%; left: 0; right: 0; margin-left: 0;
     flex-direction: column;
-    background: rgba(10, 12, 16, 0.97);
+    background: rgba(19, 26, 38, 0.97);
     border-bottom: 1px solid var(--gris);
     max-height: 0; overflow: hidden; transition: max-height .3s ease;
   }
@@ -443,11 +468,9 @@ footer {
   .idiomas { margin-left: auto; margin-right: 18px; }
 }
 
-/* Con "menos movimiento" activado en el sistema: se paran los bucles
-   (fondo, logo, burbujas), pero las entradas y los contadores se mantienen. */
+/* Todas las animaciones se ven aunque Windows tenga las animaciones desactivadas
+   (decisión de Raul); solo se quita el scroll suave. */
 @media (prefers-reduced-motion: reduce) {
-  .fondo, .cta-burbujas { display: none; }
-  .logo-icono { animation: none; }
   html { scroll-behavior: auto; }
 }
 
