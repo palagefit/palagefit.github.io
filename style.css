@@ -310,22 +310,21 @@ main, footer { position: relative; z-index: 1; }
 /* ===== CINTA de palabras en movimiento ===== */
 .cinta {
   position: relative; z-index: 1; overflow: hidden;
-  padding: 18px 0;
-  background: rgba(30, 123, 255, 0.08);
-  border-top: 1px solid var(--borde-cristal); border-bottom: 1px solid var(--borde-cristal);
-  rotate: -1.5deg; margin: 50px -2% 0;
+  padding: 16px 0;
+  background: rgba(19, 26, 38, 0.6);
+  border-bottom: 1px solid var(--borde-cristal);
   -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
           mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-.cinta-pista { display: flex; width: max-content; animation: cinta 32s linear infinite; }
+.cinta-pista { display: flex; width: max-content; animation: cinta 45s linear infinite; }
 .cinta-grupo { display: flex; align-items: center; }
 .cinta-grupo span {
-  display: inline-flex; align-items: center; gap: 22px; padding: 0 22px;
-  font-family: 'Bebas Neue', Impact, sans-serif; font-size: 2rem; letter-spacing: 2px; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 28px; padding: 0 14px;
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px;
+  color: var(--texto-suave); white-space: nowrap;
 }
-.cinta-grupo span:nth-child(even) b { color: transparent; -webkit-text-stroke: 1px var(--azul-claro); }
-.cinta-grupo b { font-weight: 400; }
-.cinta-grupo i { color: var(--azul); font-size: 1.1rem; }
+.cinta-grupo b { font-weight: 700; }
+.cinta-grupo i { color: var(--azul); font-size: 0.8rem; opacity: 0.7; }
 @keyframes cinta { to { transform: translateX(-50%); } }
 @media (hover: hover) and (pointer: fine) { .cinta:hover .cinta-pista { animation-play-state: paused; } }
 
@@ -532,7 +531,7 @@ footer {
   .foto-marco { width: 230px; }
   .chip-a { left: -8%; }
   .chip-b { right: -8%; }
-  .cinta-grupo span { font-size: 1.6rem; gap: 16px; padding: 0 16px; }
+  .cinta-grupo span { font-size: 0.78rem; gap: 20px; padding: 0 10px; }
   .ecg { bottom: auto; top: 140px; }
   .hero h1 .linea { margin: 0 auto; }
   .sub { margin-left: auto; margin-right: auto; }
