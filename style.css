@@ -248,7 +248,7 @@ main, footer { position: relative; z-index: 1; }
 .visual {
   position: relative; width: min(420px, 100%); aspect-ratio: 1;
   --mx: 0; --my: 0;
-  transform: perspective(1000px) rotateX(calc(var(--my) * -8deg)) rotateY(calc(var(--mx) * 10deg));
+  transform: perspective(1000px) rotateX(calc(var(--my) * -5deg)) rotateY(calc(var(--mx) * 6deg));
 }
 /* Capas a distinta profundidad: se desplazan más o menos con el ratón */
 .capa { translate: calc(var(--mx) * var(--p, 0) * 1px) calc(var(--my) * var(--p, 0) * 1px); }
@@ -425,15 +425,14 @@ main, footer { position: relative; z-index: 1; }
   transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform .7s var(--ease-out);
 }
-.marco-sobre .chip, .marco-sobre .esquina-icono { translate: 0 0 60px; }
+.marco-sobre .chip, .marco-sobre .esquina-icono { translate: 0 0 30px; }
 .tarjeta.inclinando, .cta-bloque.inclinando, .marco-sobre.inclinando { transition-duration: .15s; transition-delay: 0s; }
-.tarjeta::before, .cta-bloque::before, .marco-sobre::before {
+.tarjeta::before, .cta-bloque::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.16), transparent 55%);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.09), transparent 55%);
   opacity: 0; transition: opacity .3s ease;
 }
-.marco-sobre::before { border-radius: 28px; z-index: 3; }
-.tarjeta.inclinando::before, .cta-bloque.inclinando::before, .marco-sobre.inclinando::before { opacity: 1; }
+.tarjeta.inclinando::before, .cta-bloque.inclinando::before { opacity: 1; }
 
 /* Títulos de sección que se levantan en 3D al aparecer */
 .js h2.reveal { transform: perspective(600px) translateY(20px) rotateX(-70deg); transform-origin: 50% 100%; }
