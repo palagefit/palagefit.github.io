@@ -62,7 +62,7 @@ main, footer { position: relative; z-index: 1; }
   to   { transform: translateY(-24px) rotate(10deg); }
 }
 
-/* Aurora que sigue al ratón y cuadrícula que se ilumina a su alrededor */
+/* Aurora que sigue al ratón */
 .aurora {
   position: absolute; left: 0; top: 0;
   width: 760px; height: 760px; margin: -380px 0 0 -380px;
@@ -78,23 +78,11 @@ main, footer { position: relative; z-index: 1; }
   50%  { border-radius: 42% 58% 63% 37% / 46% 38% 62% 54%; }
   100% { border-radius: 60% 40% 38% 62% / 55% 60% 40% 45%; }
 }
-.rejilla {
-  position: absolute; inset: 0;
-  background-image:
-    radial-gradient(circle, rgba(156, 201, 255, 0.55) 1.2px, transparent 1.6px),
-    linear-gradient(rgba(77, 163, 255, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(77, 163, 255, 0.13) 1px, transparent 1px);
-  background-size: 56px 56px;
-  background-position: -28px -28px, 0 0, 0 0;
-  -webkit-mask: radial-gradient(300px circle at var(--fx, -999px) var(--fy, -999px), #000, transparent 75%);
-          mask: radial-gradient(300px circle at var(--fx, -999px) var(--fy, -999px), #000, transparent 75%);
-}
 .fondo-iconos {
   position: absolute; inset: -30px;
   translate: calc(var(--nx, 0) * -18px) calc(var(--ny, 0) * -18px);
 }
-/* Sin ratón (móvil): la aurora deriva sola y no hay cuadrícula */
-.sin-raton .rejilla { display: none; }
+/* Sin ratón (móvil): la aurora deriva sola */
 .sin-raton .aurora { animation: gira 18s linear infinite, forma 11s ease-in-out infinite alternate, deriva-aurora 22s ease-in-out infinite alternate; }
 @keyframes deriva-aurora {
   0%   { transform: translate(30vw, 25vh); }
@@ -129,7 +117,7 @@ main, footer { position: relative; z-index: 1; }
 @keyframes crece { from { opacity: 0; transform: scale(0.9); } }
 @keyframes desde-izquierda { from { opacity: 0; transform: translateX(-40px); } }
 @keyframes desde-derecha { from { opacity: 0; transform: translateX(40px) scale(0.93); } }
-@keyframes sube-linea { from { opacity: 0; transform: translateY(28px) scale(0.96); } }
+@keyframes sube-linea { from { opacity: 0; transform: perspective(700px) translateY(28px) rotateX(-75deg); } }
 @keyframes sube { from { opacity: 0; transform: translateY(20px); } }
 @keyframes aparece { from { opacity: 0; } }
 
@@ -189,7 +177,7 @@ main, footer { position: relative; z-index: 1; }
 }
 .hero h1 { font-size: clamp(3.4rem, 8vw, 6.4rem); line-height: 1.05; margin-bottom: 24px; }
 .hero h1 .linea {
-  display: block; width: fit-content;
+  display: block; width: fit-content; transform-origin: 50% 100%;
   animation: sube-linea .9s var(--ease-out) both;
   animation-delay: calc(0.5s + var(--i, 0) * 0.12s);
 }
@@ -400,6 +388,66 @@ main, footer { position: relative; z-index: 1; }
   25%, 100% { left: 130%; }
 }
 
+/* ===== EFECTOS 3D ===== */
+/* Mancuerna 3D girando dentro de la esfera */
+.nucleo.con-pesa { perspective: 700px; }
+.nucleo.con-pesa > i { display: none; }
+.pesa-esc { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transform: scale(var(--esc, 1)); }
+.pesa {
+  position: absolute; transform-style: preserve-3d;
+  animation: pesa-gira 9s linear infinite;
+}
+@keyframes pesa-gira {
+  from { transform: rotateZ(-12deg) rotateX(-18deg) rotateY(0deg); }
+  to   { transform: rotateZ(-12deg) rotateX(-18deg) rotateY(360deg); }
+}
+.pesa .barra {
+  position: absolute; left: -96px; top: -4px; width: 192px; height: 8px;
+  background: linear-gradient(#ffffff, #b9c9e2);
+}
+.pesa .disco { position: absolute; left: 0; top: 0; border-radius: 50%; }
+.disco.tope    { background: #c9d8ee; }
+.disco.grande  { background: radial-gradient(circle, transparent 0 9%, #3f78d6 10% 100%); }
+.disco.pequeno { background: radial-gradient(circle, transparent 0 12%, #5d93e8 13% 100%); }
+.disco.punta   { background: #dfe8f6; }
+.disco.cara.grande  { background: radial-gradient(circle, transparent 0 9%, #f4f8ff 10% 20%, #cfe0fb 21% 66%, #ffffff 67% 72%, #a9c8f7 73% 100%); }
+.disco.cara.pequeno { background: radial-gradient(circle, transparent 0 12%, #f4f8ff 13% 26%, #d7e6fc 27% 100%); }
+.disco.cara.tope, .disco.cara.punta { background: #ffffff; }
+
+/* Inclinación 3D con brillo que sigue al ratón */
+[data-tilt] { --rx: 0deg; --ry: 0deg; }
+.tarjeta { position: relative; }
+.js .tarjeta.is-visible, .js .cta-bloque.is-visible {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+}
+.marco-sobre {
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .7s var(--ease-out);
+}
+.marco-sobre .chip, .marco-sobre .esquina-icono { translate: 0 0 60px; }
+.tarjeta.inclinando, .cta-bloque.inclinando, .marco-sobre.inclinando { transition-duration: .15s; transition-delay: 0s; }
+.tarjeta::before, .cta-bloque::before, .marco-sobre::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.16), transparent 55%);
+  opacity: 0; transition: opacity .3s ease;
+}
+.marco-sobre::before { border-radius: 28px; z-index: 3; }
+.tarjeta.inclinando::before, .cta-bloque.inclinando::before, .marco-sobre.inclinando::before { opacity: 1; }
+
+/* Títulos de sección que se levantan en 3D al aparecer */
+.js h2.reveal { transform: perspective(600px) translateY(20px) rotateX(-70deg); transform-origin: 50% 100%; }
+/* Cifras que giran en 3D al aparecer */
+.js .reveal-dato { transform: perspective(600px) rotateY(-85deg); }
+.js .reveal-dato.is-visible, .js h2.reveal.is-visible { transform: none; }
+
+/* El icono del logo da una vuelta en 3D de vez en cuando */
+.logo-icono { display: inline-block; animation: logo-vuelta 6s var(--ease-in-out) 2.5s infinite; }
+@keyframes logo-vuelta {
+  0%, 70% { transform: perspective(200px) rotateY(0deg); }
+  100%    { transform: perspective(200px) rotateY(360deg); }
+}
+
 /* ===== BOTONES ===== */
 .botones { display: flex; gap: 14px; flex-wrap: wrap; }
 .btn {
@@ -574,6 +622,7 @@ footer {
   .hero { grid-template-columns: 1fr; text-align: center; padding-top: 70px; min-height: auto; }
   .hero-foto { order: -1; }
   .visual { width: 270px; }
+  .pesa-esc { --esc: 0.62; }
   .oi { width: 34px; height: 34px; font-size: 0.8rem; }
   .chip { font-size: 0.78rem; padding: 6px 11px; }
   .chip-2 { right: -4%; }
@@ -675,7 +724,9 @@ footer {
   .js .reveal, .js .reveal-tarjeta, .js .reveal-dato, .js .reveal-col, .js .reveal-cta { transform: none; }
   .icono-fondo, .cta-iconos i, .bisel, .orbita-iconos, .oi i, .ecg .ecg-pulso,
   .nucleo, .nucleo i, .chip, .icono, .aurora, .anillo-3d .giro, .borde-luz, .esquina-icono,
-  .btn-principal::after, .nav-cta::after, .cta-bloque { animation: none; }
+  .btn-principal::after, .nav-cta::after, .cta-bloque, .logo-icono { animation: none; }
+  .pesa { animation: none; transform: rotateZ(-12deg) rotateX(-18deg) rotateY(-35deg); }
+  .js h2.reveal, .js .reveal-dato { transform: none; }
   .dato-icono::after { display: none; }
   .hero h1 .linea.acento { animation: aparece .9s var(--ease-out) both; }
   .onda { display: none; }

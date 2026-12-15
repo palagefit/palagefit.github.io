@@ -88,7 +88,7 @@
       <p class="reveal" style="--i:2" data-i18n="sobre.p2">No vendo atajos: todo lo que ves es fruto de entrenar duro, comer bien y repetirlo cada día. En mi cuenta te enseño el proceso tal y como es.</p>
       </div>
       <div class="sobre-foto reveal" style="--i:2">
-        <div class="foto-marco marco-sobre">
+        <div class="foto-marco marco-sobre" data-tilt="14">
           <div class="borde-luz" aria-hidden="true"></div>
           <img src="img/perfil.jpg" alt="Raul Palage" loading="lazy">
           <div class="esquina-icono" aria-hidden="true"><i class="fa-solid fa-dumbbell"></i></div>
@@ -102,19 +102,19 @@
     <section id="contenido" class="seccion">
       <h2 class="reveal" data-i18n="contenido.titulo">Qué vas a <span>encontrar</span></h2>
       <div class="tarjetas">
-        <article class="tarjeta reveal-tarjeta" style="--i:0">
+        <article class="tarjeta reveal-tarjeta" data-tilt="10" style="--i:0">
           <div class="icono" style="--i:0"><i class="fa-solid fa-dumbbell"></i></div>
           <h3 data-i18n="contenido.t1">Entrenamientos</h3>
           <p data-i18n="contenido.p1">Mis rutinas y ejercicios del día a día, con lo que a mí me funciona.</p>
           <a class="tarjeta-mas" href="https://www.tiktok.com/@palagefit" target="_blank" rel="noopener"><span data-i18n="contenido.mas">Verlo en TikTok</span> <i class="fa-solid fa-arrow-right"></i></a>
         </article>
-        <article class="tarjeta reveal-tarjeta" style="--i:1">
+        <article class="tarjeta reveal-tarjeta" data-tilt="10" style="--i:1">
           <div class="icono" style="--i:1"><i class="fa-solid fa-fire"></i></div>
           <h3 data-i18n="contenido.t2">Motivación</h3>
           <p data-i18n="contenido.p2">Vídeos para que no te saltes el entreno, incluso cuando no apetece.</p>
           <a class="tarjeta-mas" href="https://www.tiktok.com/@palagefit" target="_blank" rel="noopener"><span data-i18n="contenido.mas">Verlo en TikTok</span> <i class="fa-solid fa-arrow-right"></i></a>
         </article>
-        <article class="tarjeta reveal-tarjeta" style="--i:2">
+        <article class="tarjeta reveal-tarjeta" data-tilt="10" style="--i:2">
           <div class="icono" style="--i:2"><i class="fa-solid fa-chart-line"></i></div>
           <h3 data-i18n="contenido.t3">Progreso</h3>
           <p data-i18n="contenido.p3">Mi evolución real, sin filtros, y lo que he aprendido por el camino.</p>
@@ -125,7 +125,7 @@
 
     <!-- CONTACTO -->
     <section id="contacto" class="seccion contacto">
-      <div class="cta-bloque reveal-cta">
+      <div class="cta-bloque reveal-cta" data-tilt="4">
       <div class="cta-iconos" aria-hidden="true"><i class="fa-solid fa-dumbbell" style="left:6%;top:10%;--giro:-20deg;--dur:9s"></i><i class="fa-solid fa-weight-hanging" style="left:84%;top:8%;--tam:56px;--dur:11s;--delay:-3s"></i><i class="fa-solid fa-heart-pulse" style="left:72%;top:66%;--tam:72px;--giro:12deg;--dur:10s;--delay:-5s"></i><i class="fa-solid fa-stopwatch" style="left:12%;top:68%;--tam:52px;--dur:8s;--delay:-2s"></i></div>
       <h2 data-i18n="contacto.titulo">Trabajemos <span>juntos</span></h2>
       <p data-i18n="contacto.texto">¿Eres una marca y quieres colaborar? Escríbeme y te respondo lo antes posible.</p>
@@ -374,7 +374,7 @@
 
     // ===== Fondo: material de gimnasio flotando =====
     const fondo = document.querySelector('.fondo');
-    fondo.innerHTML = '<div class="aurora"></div><div class="rejilla"></div><div class="fondo-iconos"></div>';
+    fondo.innerHTML = '<div class="aurora"></div><div class="fondo-iconos"></div>';
     const capaIconos = fondo.querySelector('.fondo-iconos');
     const movil = window.innerWidth < 800;
     const iconosFit = ['fa-dumbbell', 'fa-weight-hanging', 'fa-heart-pulse', 'fa-stopwatch',
@@ -415,6 +415,63 @@
         requestAnimationFrame(paso);
       };
       requestAnimationFrame(paso);
+    }
+
+    // ===== Mancuerna en 3D real dentro de la esfera =====
+    const nucleo = document.querySelector('.nucleo');
+    if (nucleo) {
+      const esc = document.createElement('div'); esc.className = 'pesa-esc';
+      const pesa = document.createElement('div'); pesa.className = 'pesa';
+      esc.appendChild(pesa);
+      const disco = (x, d, cls) => {
+        const e = document.createElement('div');
+        e.className = 'disco ' + cls;
+        e.style.cssText = `width:${d}px;height:${d}px;margin:${-d / 2}px 0 0 ${-d / 2}px;transform:translateX(${x}px) rotateY(90deg)`;
+        pesa.appendChild(e);
+      };
+      // Barra: cilindro de 8 caras
+      for (let k = 0; k < 8; k++) {
+        const b = document.createElement('div');
+        b.className = 'barra';
+        b.style.transform = `rotateX(${k * 45}deg) translateZ(8.5px)`;
+        pesa.appendChild(b);
+      }
+      // Cada lado: tope, disco grande, disco pequeño y extremo (capas apiladas = grosor)
+      [-1, 1].forEach(lado => {
+        const capa = (desde, hasta, d, cls) => {
+          for (let x = desde; x <= hasta; x += 2) {
+            const borde = (x === desde || x + 2 > hasta) ? ' cara' : '';
+            disco(lado * x, d, cls + borde);
+          }
+        };
+        capa(42, 48, 36, 'tope');
+        capa(52, 70, 112, 'grande');
+        capa(73, 83, 84, 'pequeno');
+        capa(86, 92, 22, 'punta');
+      });
+      nucleo.appendChild(esc);
+      nucleo.classList.add('con-pesa');
+    }
+
+    // ===== Inclinación 3D con brillo al pasar el ratón (tarjetas, foto, contacto) =====
+    if (conRaton && !pocoMovimiento) {
+      document.querySelectorAll('[data-tilt]').forEach(el => {
+        const max = +el.dataset.tilt;
+        el.addEventListener('pointerenter', () => el.classList.add('inclinando'));
+        el.addEventListener('pointermove', e => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          el.style.setProperty('--ry', ((px - 0.5) * 2 * max).toFixed(2) + 'deg');
+          el.style.setProperty('--rx', (-(py - 0.5) * 2 * max).toFixed(2) + 'deg');
+          el.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+          el.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+        });
+        el.addEventListener('pointerleave', () => {
+          el.classList.remove('inclinando');
+          el.style.setProperty('--rx', '0deg');
+          el.style.setProperty('--ry', '0deg');
+        });
+      });
     }
 
     // ===== Aparición al hacer scroll (una sola vez) =====
