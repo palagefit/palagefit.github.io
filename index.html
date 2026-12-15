@@ -70,11 +70,6 @@
     </section>
 
     <!-- DATOS -->
-    <section class="datos">
-      <div class="reveal-dato" style="--i:0"><div class="dato-icono" style="--i:0"><i class="fa-solid fa-calendar-check"></i></div><strong class="contador" data-valor="3">3</strong><span data-i18n="datos.anios">años entrenando</span></div>
-      <div class="reveal-dato" style="--i:1"><div class="dato-icono" style="--i:1"><i class="fa-solid fa-seedling"></i></div><strong class="contador" data-valor="100" data-sufijo="%">100%</strong><span data-i18n="datos.natural">natural</span></div>
-      <div class="reveal-dato" style="--i:2"><div class="dato-icono" style="--i:2"><i class="fa-solid fa-user"></i></div><strong class="contador" data-valor="18">18</strong><span data-i18n="datos.edad">años</span></div>
-    </section>
 
     <!-- SOBRE MÍ -->
     <section id="sobre-mi" class="seccion sobre">
@@ -186,7 +181,6 @@
         'hero.alt': 'Raul Palage entrenando en el gimnasio',
         'datos.anios': 'años entrenando',
         'datos.natural': 'natural',
-        'datos.edad': 'años',
         'sobre.titulo': 'Sobre <span>mí</span>',
         'sobre.p1': 'Empecé en el gimnasio hace 3 años y desde entonces no he parado. Compagino los entrenos con los estudios y el trabajo, así que sé lo que cuesta ser constante cuando no tienes todo el tiempo del mundo.',
         'sobre.p2': 'No vendo atajos: todo lo que ves es fruto de entrenar duro, comer bien y repetirlo cada día. En mi cuenta te enseño el proceso tal y como es.',
@@ -223,7 +217,6 @@
         'hero.alt': 'Raul Palage antrenându-se la sală',
         'datos.anios': 'ani de antrenament',
         'datos.natural': 'natural',
-        'datos.edad': 'ani',
         'sobre.titulo': 'Despre <span>mine</span>',
         'sobre.p1': 'Am început la sală acum 3 ani și de atunci nu m-am oprit. Îmbin antrenamentele cu studiile și munca, așa că știu cât de greu e să fii constant când nu ai tot timpul din lume.',
         'sobre.p2': 'Nu vând scurtături: tot ce vezi este rezultatul antrenamentelor grele, al alimentației corecte și al repetării zi de zi. Pe contul meu îți arăt procesul exact așa cum este.',
@@ -260,7 +253,6 @@
         'hero.alt': 'Raul Palage training at the gym',
         'datos.anios': 'years training',
         'datos.natural': 'natural',
-        'datos.edad': 'years old',
         'sobre.titulo': 'About <span>me</span>',
         'sobre.p1': "I started at the gym 3 years ago and haven't stopped since. I balance training with my studies and work, so I know how hard it is to stay consistent when you don't have all the time in the world.",
         'sobre.p2': "I don't sell shortcuts: everything you see comes from training hard, eating well and repeating it every day. On my account I show you the process exactly as it is.",
@@ -307,34 +299,6 @@
     let guardado = 'es';
     try { guardado = localStorage.getItem('idioma') || 'es'; } catch (e) {}
     cambiarIdioma(guardado);
-
-    // ===== Contadores animados =====
-    const contadores = document.querySelectorAll('.contador');
-    function animarContador(el) {
-      const final = Number(el.dataset.valor);
-      const sufijo = el.dataset.sufijo || '';
-      const duracion = 1600;
-      const inicio = performance.now();
-      const paso = ahora => {
-        const avance = Math.min((ahora - inicio) / duracion, 1);
-        const suavizado = 1 - Math.pow(1 - avance, 3);
-        el.textContent = Math.round(final * suavizado) + sufijo;
-        if (avance < 1) requestAnimationFrame(paso);
-      };
-      requestAnimationFrame(paso);
-    }
-    if ('IntersectionObserver' in window) {
-      contadores.forEach(el => { el.textContent = '0' + (el.dataset.sufijo || ''); });
-      const observador = new IntersectionObserver(entradas => {
-        entradas.forEach(entrada => {
-          if (entrada.isIntersecting) {
-            animarContador(entrada.target);
-            observador.unobserve(entrada.target);
-          }
-        });
-      }, { threshold: 0.6 });
-      contadores.forEach(el => observador.observe(el));
-    }
 
     // ===== Barra de progreso al hacer scroll =====
     const barra = document.querySelector('.barra-progreso');
@@ -462,7 +426,7 @@
     }
 
     // ===== Aparición al hacer scroll (una sola vez) =====
-    const aRevelar = document.querySelectorAll('.reveal, .reveal-tarjeta, .reveal-dato, .reveal-cta, .reveal-col');
+    const aRevelar = document.querySelectorAll('.reveal, .reveal-tarjeta, .reveal-cta, .reveal-col');
     if ('IntersectionObserver' in window) {
       const obsReveal = new IntersectionObserver(entradas => {
         entradas.forEach(entrada => {

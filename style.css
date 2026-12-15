@@ -34,7 +34,7 @@ html, body { overflow-x: clip; }
 
 a { color: inherit; text-decoration: none; }
 
-h1, h2, .logo, .datos strong {
+h1, h2, .logo {
   font-family: 'Bebas Neue', Impact, sans-serif;
   letter-spacing: 1px;
   font-weight: 400;
@@ -163,7 +163,7 @@ main, footer { position: relative; z-index: 1; }
 .hero {
   min-height: 88vh;
   display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 48px;
-  padding: 60px 6%;
+  padding: 60px 6% 170px;
   background: radial-gradient(circle at 75% 40%, rgba(30, 123, 255, 0.18), transparent 55%);
 }
 .hero-texto { animation: desde-izquierda 1s var(--ease-out) .3s both; }
@@ -366,15 +366,6 @@ main, footer { position: relative; z-index: 1; }
 .icono { animation: flota-icono 3.2s ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * -1.1s); }
 @keyframes flota-icono { to { translate: 0 -7px; } }
 
-/* Onda que late en los iconos de las cifras */
-.dato-icono { position: relative; }
-.dato-icono::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  border: 2px solid var(--azul-claro); opacity: 0;
-  animation: onda 2.8s var(--ease-out) infinite;
-  animation-delay: calc(var(--i, 0) * 0.9s);
-}
-
 /* Brillo que cruza los botones principales cada pocos segundos */
 .btn-principal, .nav-cta { position: relative; overflow: hidden; }
 .btn-principal::after, .nav-cta::after {
@@ -436,9 +427,7 @@ main, footer { position: relative; z-index: 1; }
 
 /* Títulos de sección que se levantan en 3D al aparecer */
 .js h2.reveal { transform: perspective(600px) translateY(20px) rotateX(-70deg); transform-origin: 50% 100%; }
-/* Cifras que giran en 3D al aparecer */
-.js .reveal-dato { transform: perspective(600px) rotateY(-85deg); }
-.js .reveal-dato.is-visible, .js h2.reveal.is-visible { transform: none; }
+.js h2.reveal.is-visible { transform: none; }
 
 /* El icono del logo da una vuelta en 3D de vez en cuando */
 .logo-icono { display: inline-block; animation: logo-vuelta 6s var(--ease-in-out) 2.5s infinite; }
@@ -470,21 +459,6 @@ button.btn { border: none; font: inherit; font-weight: 700; cursor: pointer; }
 button.btn-secundario { border: 2px solid rgba(77, 163, 255, 0.35); }
 .btn i { font-size: 1.1em; }
 .btn:active, .nav-cta:active { transform: scale(0.97); }
-
-/* ===== DATOS ===== */
-.datos {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-  background: linear-gradient(135deg, rgba(30, 123, 255, 0.12), rgba(11, 79, 196, 0.06));
-  border-top: 1px solid var(--borde-cristal); border-bottom: 1px solid var(--borde-cristal);
-  text-align: center; padding: 40px 6%;
-}
-.dato-icono {
-  width: 48px; height: 48px; margin: 0 auto 12px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(77, 163, 255, 0.15); color: var(--azul-claro);
-}
-.datos strong { display: block; font-size: 3rem; color: var(--azul); line-height: 1; }
-.datos span { color: var(--texto-suave); font-size: 0.95rem; }
 
 /* ===== SECCIONES ===== */
 .seccion { padding: 100px 6%; max-width: 1100px; margin: 0 auto; }
@@ -574,7 +548,7 @@ footer {
   transition: opacity .8s var(--ease-out) var(--d, 0s), transform .8s var(--ease-out) var(--d, 0s);
 }
 .js .reveal-tarjeta { opacity: 0; transform: translateY(32px) scale(0.95); }
-.js .reveal-dato, .js .reveal-col {
+.js .reveal-col {
   opacity: 0; transform: translateY(18px);
   transition: opacity .7s var(--ease-out) var(--d, 0s), transform .7s var(--ease-out) var(--d, 0s);
 }
@@ -582,7 +556,7 @@ footer {
 .js .is-visible { opacity: 1; transform: none; }
 /* Retrasos entre elementos: término medio (100–110 ms) */
 .reveal { --d: calc(var(--i, 0) * 0.1s); }
-.reveal-tarjeta, .reveal-dato, .reveal-col { --d: calc(var(--i, 0) * 0.11s); }
+.reveal-tarjeta, .reveal-col { --d: calc(var(--i, 0) * 0.11s); }
 
 /* ===== HOVERS (solo con ratón; discretos porque se ven muchas veces) ===== */
 @media (hover: hover) and (pointer: fine) {
@@ -618,7 +592,7 @@ footer {
 
 /* ===== MÓVIL ===== */
 @media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 70px; min-height: auto; }
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 70px; padding-bottom: 150px; min-height: auto; }
   .hero-foto { order: -1; }
   .visual { width: 270px; }
   .pesa-esc { --esc: 0.62; }
@@ -631,12 +605,10 @@ footer {
   .foto-marco { width: 230px; }
   .chip-a { left: -8%; }
   .chip-b { right: -8%; }
-  .ecg { bottom: auto; top: 140px; }
   .hero h1 .linea { margin: 0 auto; }
   .sub { margin-left: auto; margin-right: auto; }
   .botones { justify-content: center; }
   .tarjetas { grid-template-columns: 1fr; }
-  .datos strong { font-size: 2.3rem; }
   .seccion { padding: 80px 6%; }
   .cta-bloque { padding: 48px 6%; }
   .nav-cta { display: none; }
@@ -720,13 +692,12 @@ footer {
   html { scroll-behavior: auto; }
   .nav, .nav .menu a, .nav-cta, .hero-texto, .etiqueta, .hero h1 .linea,
   .sub, .hero .botones, .hero-foto { animation-name: aparece; }
-  .js .reveal, .js .reveal-tarjeta, .js .reveal-dato, .js .reveal-col, .js .reveal-cta { transform: none; }
+  .js .reveal, .js .reveal-tarjeta, .js .reveal-col, .js .reveal-cta { transform: none; }
   .icono-fondo, .cta-iconos i, .bisel, .orbita-iconos, .oi i, .ecg .ecg-pulso,
   .nucleo, .nucleo i, .chip, .icono, .aurora, .anillo-3d .giro, .borde-luz, .esquina-icono,
   .btn-principal::after, .nav-cta::after, .cta-bloque, .logo-icono { animation: none; }
   .pesa { animation: none; transform: rotateZ(-12deg) rotateX(-18deg) rotateY(-35deg); }
-  .js h2.reveal, .js .reveal-dato { transform: none; }
-  .dato-icono::after { display: none; }
+  .js h2.reveal { transform: none; }
   .hero h1 .linea.acento { animation: aparece .9s var(--ease-out) both; }
   .onda { display: none; }
   .ecg .ecg-pulso { opacity: 0; }
