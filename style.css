@@ -464,15 +464,16 @@ main, footer { position: relative; z-index: 1; }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: rgba(10, 14, 22, 0.45);
 }
-.video-hueco .tiktok-embed { width: 100%; }
+.video-hueco iframe, .modal-video iframe {
+  display: block; width: 100%; aspect-ratio: 325 / 578; min-width: 300px; border: 0;
+}
 /* Enlace de reserva mientras carga (o si TikTok falla); desaparece cuando el vídeo está listo */
 .video-enlace {
   display: inline-flex; align-items: center; gap: 8px; color: var(--azul-claro); font-weight: 700;
   position: absolute; inset: auto 0 50%; justify-content: center; z-index: 0;
 }
 .video-hueco:has(iframe) .video-enlace, .modal-video:has(iframe) .video-enlace { display: none; }
-.video-hueco blockquote section, .modal-video blockquote section { visibility: hidden; }
-.video-hueco iframe { position: relative; z-index: 1; border-radius: 10px; }
+.video-hueco iframe, .modal-video iframe { position: relative; z-index: 1; border-radius: 10px; }
 
 /* Botón de la presentación en Sobre mí */
 .btn-presentacion { margin-top: 10px; }
@@ -502,7 +503,6 @@ main, footer { position: relative; z-index: 1; }
 }
 .modal-cerrar:active { transform: scale(0.94); }
 .modal-video { position: relative; min-height: 560px; display: flex; align-items: center; justify-content: center; }
-.modal-video .tiktok-embed { width: 100%; }
 
 /* ===== RENDIMIENTO ===== */
 /* Lo que no está en pantalla no se anima */

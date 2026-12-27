@@ -473,22 +473,16 @@
     }
 
     // ===== Vídeos de TikTok (se cargan solo al acercarse, para no frenar la web) =====
-    const cargarScriptTikTok = () => {
-      document.querySelectorAll('script[data-tiktok]').forEach(sc => sc.remove());
-      const sc = document.createElement('script');
-      sc.src = 'https://www.tiktok.com/embed.js'; sc.async = true; sc.dataset.tiktok = '';
-      document.body.appendChild(sc);
-    };
-    const embed = (url, id) =>
-      `<blockquote class="tiktok-embed" cite="${url}" data-video-id="${id}" style="max-width:605px;min-width:325px;margin:0">` +
-      `<section><a target="_blank" rel="noopener" href="${url}">@palagefit</a></section></blockquote>`;
+    // Reproductor oficial de TikTok: loop=1 repite el vídeo, rel=0 enseña mis otros vídeos en vez de recomendaciones
+    const embed = (url, id, auto = false) =>
+      `<iframe src="https://www.tiktok.com/player/v1/${id}?loop=1&rel=0&lang=${idioma}${auto ? '&autoplay=1' : ''}" ` +
+      `title="TikTok de @palagefit" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" loading="lazy"></iframe>`;
     const zonaVideos = document.querySelector('.videos');
     if (zonaVideos) {
       const montar = () => {
         zonaVideos.querySelectorAll('.video-marco').forEach(m => {
           m.querySelector('.video-hueco').insertAdjacentHTML('afterbegin', embed(m.dataset.url, m.dataset.id));
         });
-        cargarScriptTikTok();
       };
       if ('IntersectionObserver' in window) {
         const obsVideos = new IntersectionObserver(([e]) => {
@@ -502,12 +496,11 @@
     const modal = document.getElementById('modal-video');
     const cajaVideo = modal.querySelector('.modal-video');
     const abrirModal = (url, id) => {
-      cajaVideo.innerHTML = embed(url, id) +
+      cajaVideo.innerHTML = embed(url, id, true) +
         `<a class="video-enlace" href="${url}" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i>${t('contenido.mas')}</a>`;
       modal.hidden = false;
       requestAnimationFrame(() => modal.classList.add('abierto'));
       document.body.style.overflow = 'hidden';
-      cargarScriptTikTok();
     };
     const cerrarModal = () => {
       modal.classList.remove('abierto');
