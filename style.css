@@ -485,11 +485,9 @@ button.btn-secundario { border: 2px solid rgba(77, 163, 255, 0.35); }
 }
 .tarjeta h3 { margin-bottom: 8px; font-size: 1.4rem; transition: color .2s ease; }
 .tarjeta p { color: var(--texto-suave); }
-.tarjeta-mas {
-  display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
-  color: var(--azul-claro); font-weight: 700;
-}
-.tarjeta-mas i { transition: transform .2s var(--ease-out); }
+/* Un solo botón "Verlo en TikTok" debajo de las tarjetas */
+.tarjetas-cta { display: flex; justify-content: center; margin-top: 36px; }
+.btn-pequeno { padding: 10px 20px; font-size: 0.9rem; border-radius: 8px; }
 
 /* ===== CONTACTO: bloque CTA ===== */
 .contacto { text-align: center; }
@@ -578,7 +576,6 @@ footer {
   }
   .tarjeta:hover .icono { transform: scale(1.1) rotate(-6deg); }
   .tarjeta:hover h3 { color: var(--azul-claro); }
-  .tarjeta-mas:hover i { transform: translateX(4px); }
 
   .redes a:hover { color: #fff; }
 
