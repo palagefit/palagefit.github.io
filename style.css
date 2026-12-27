@@ -347,7 +347,6 @@ main, footer { position: relative; z-index: 1; }
 .marco-sobre .chip { z-index: 2; }
 .marco-sobre .chip strong { color: var(--azul-claro); }
 .chip-a { bottom: 8%; left: -14%; }
-.chip-b { top: 8%; right: -12%; animation-delay: -2s; }
 .esquina-icono {
   position: absolute; z-index: 2; top: -18px; left: -18px;
   width: 52px; height: 52px; border-radius: 16px;
@@ -435,6 +434,12 @@ main, footer { position: relative; z-index: 1; }
   0%, 70% { transform: perspective(200px) rotateY(0deg); }
   100%    { transform: perspective(200px) rotateY(360deg); }
 }
+
+/* ===== RENDIMIENTO ===== */
+/* Lo que no está en pantalla no se anima */
+.hero.pausado *, .hero.pausado *::before, .hero.pausado *::after,
+.cta-bloque.pausado, .cta-bloque.pausado * { animation-play-state: paused !important; }
+a.chip { color: inherit; }
 
 /* ===== BOTONES ===== */
 .botones { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -592,6 +597,8 @@ footer {
   .hero { grid-template-columns: 1fr; text-align: center; padding-top: 70px; padding-bottom: 150px; min-height: auto; }
   .hero-foto { order: -1; }
   .visual { width: 270px; }
+  /* Aurora más ligera en el móvil */
+  .aurora { width: 520px; height: 520px; margin: -260px 0 0 -260px; filter: blur(45px); }
   .pesa-esc { --esc: 0.62; }
   .oi { width: 34px; height: 34px; font-size: 0.8rem; }
   .chip { font-size: 0.78rem; padding: 6px 11px; }
@@ -601,7 +608,6 @@ footer {
   .sobre-foto { text-align: center; }
   .foto-marco { width: 230px; }
   .chip-a { left: -8%; }
-  .chip-b { right: -8%; }
   .hero h1 .linea { margin: 0 auto; }
   .sub { margin-left: auto; margin-right: auto; }
   .botones { justify-content: center; }
