@@ -77,6 +77,7 @@
       <h2 class="reveal" data-i18n="sobre.titulo">Sobre <span>mí</span></h2>
       <p class="reveal" style="--i:1" data-i18n="sobre.p1">Desde que empecé en el gimnasio no he parado. Compagino los entrenos con los estudios y el trabajo, así que sé lo que cuesta ser constante cuando no tienes todo el tiempo del mundo.</p>
       <p class="reveal" style="--i:2" data-i18n="sobre.p2">No vendo atajos: todo lo que ves es fruto de entrenar duro, comer bien y repetirlo cada día. En mi cuenta te enseño el proceso tal y como es.</p>
+      <button class="btn btn-principal btn-pequeno btn-presentacion reveal" style="--i:3" type="button" data-url="https://www.tiktok.com/@palagefit/video/7722871242788785430" data-id="7722871242788785430"><i class="fa-solid fa-play"></i><span data-i18n="sobre.presentacion">Ver mi presentación</span></button>
       </div>
       <div class="sobre-foto reveal" style="--i:2">
         <div class="foto-marco marco-sobre" data-tilt="5">
@@ -108,6 +109,23 @@
           <p data-i18n="contenido.p3">Mi evolución real, sin filtros, y lo que he aprendido por el camino.</p>
         </article>
       </div>
+      <div class="videos">
+        <h3 class="videos-titulo reveal" data-i18n="videos.titulo">Mis últimos vídeos</h3>
+        <div class="videos-grid">
+        <article class="video-marco reveal-tarjeta" style="--i:0" data-url="https://www.tiktok.com/@palagefit/video/7723673896607583510" data-id="7723673896607583510">
+          <div class="video-etiqueta"><i class="fa-solid fa-dumbbell"></i><span data-i18n="contenido.t1">Entrenamientos</span></div>
+          <div class="video-hueco"><a class="video-enlace" href="https://www.tiktok.com/@palagefit/video/7723673896607583510" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i><span data-i18n="contenido.mas">Verlo en TikTok</span></a></div>
+        </article>
+        <article class="video-marco reveal-tarjeta" style="--i:1" data-url="https://www.tiktok.com/@palagefit/photo/7720561242854755606" data-id="7720561242854755606">
+          <div class="video-etiqueta"><i class="fa-solid fa-face-laugh-squint"></i><span data-i18n="contenido.t2">Humor de gym</span></div>
+          <div class="video-hueco"><a class="video-enlace" href="https://www.tiktok.com/@palagefit/photo/7720561242854755606" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i><span data-i18n="contenido.mas">Verlo en TikTok</span></a></div>
+        </article>
+        <article class="video-marco reveal-tarjeta" style="--i:2" data-url="https://www.tiktok.com/@palagefit/video/7721306218131721494" data-id="7721306218131721494">
+          <div class="video-etiqueta"><i class="fa-solid fa-chart-line"></i><span data-i18n="contenido.t3">Progreso</span></div>
+          <div class="video-hueco"><a class="video-enlace" href="https://www.tiktok.com/@palagefit/video/7721306218131721494" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i><span data-i18n="contenido.mas">Verlo en TikTok</span></a></div>
+        </article>
+        </div>
+      </div>
       <div class="tarjetas-cta reveal">
         <a class="btn btn-secundario btn-pequeno" href="https://www.tiktok.com/@palagefit" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i><span data-i18n="contenido.mas">Verlo en TikTok</span></a>
       </div>
@@ -130,6 +148,14 @@
       </div>
     </section>
   </main>
+
+  <div class="modal" id="modal-video" hidden>
+    <div class="modal-fondo" data-cerrar></div>
+    <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Vídeo">
+      <button class="modal-cerrar" type="button" data-cerrar aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-video"></div>
+    </div>
+  </div>
 
   <footer>
     <div class="footer-columnas">
@@ -169,6 +195,8 @@
         'nav.contenido': 'Contenido',
         'nav.contacto': 'Contacto',
         'nav.cta': 'Colabora',
+        'videos.titulo': 'Mis últimos vídeos',
+        'sobre.presentacion': 'Ver mi presentación',
         'contenido.mas': 'Verlo en TikTok',
         'footer.desc': 'Gimnasio, disciplina y progreso real, sin atajos.',
         'footer.navegar': 'Navegar',
@@ -205,6 +233,8 @@
         'nav.contenido': 'Conținut',
         'nav.contacto': 'Contact',
         'nav.cta': 'Colaborează',
+        'videos.titulo': 'Ultimele mele videoclipuri',
+        'sobre.presentacion': 'Vezi prezentarea mea',
         'contenido.mas': 'Vezi pe TikTok',
         'footer.desc': 'Sală, disciplină și progres real, fără scurtături.',
         'footer.navegar': 'Navigare',
@@ -241,6 +271,8 @@
         'nav.contenido': 'Content',
         'nav.contacto': 'Contact',
         'nav.cta': 'Collaborate',
+        'videos.titulo': 'My latest videos',
+        'sobre.presentacion': 'Watch my intro',
         'contenido.mas': 'Watch on TikTok',
         'footer.desc': 'Gym, discipline and real progress, no shortcuts.',
         'footer.navegar': 'Navigate',
@@ -439,6 +471,53 @@
         });
       });
     }
+
+    // ===== Vídeos de TikTok (se cargan solo al acercarse, para no frenar la web) =====
+    const cargarScriptTikTok = () => {
+      document.querySelectorAll('script[data-tiktok]').forEach(sc => sc.remove());
+      const sc = document.createElement('script');
+      sc.src = 'https://www.tiktok.com/embed.js'; sc.async = true; sc.dataset.tiktok = '';
+      document.body.appendChild(sc);
+    };
+    const embed = (url, id) =>
+      `<blockquote class="tiktok-embed" cite="${url}" data-video-id="${id}" style="max-width:605px;min-width:325px;margin:0">` +
+      `<section><a target="_blank" rel="noopener" href="${url}">@palagefit</a></section></blockquote>`;
+    const zonaVideos = document.querySelector('.videos');
+    if (zonaVideos) {
+      const montar = () => {
+        zonaVideos.querySelectorAll('.video-marco').forEach(m => {
+          m.querySelector('.video-hueco').insertAdjacentHTML('afterbegin', embed(m.dataset.url, m.dataset.id));
+        });
+        cargarScriptTikTok();
+      };
+      if ('IntersectionObserver' in window) {
+        const obsVideos = new IntersectionObserver(([e]) => {
+          if (e.isIntersecting) { obsVideos.disconnect(); montar(); }
+        }, { rootMargin: '400px 0px' });
+        obsVideos.observe(zonaVideos);
+      } else { montar(); }
+    }
+
+    // ===== Ventana con la presentación =====
+    const modal = document.getElementById('modal-video');
+    const cajaVideo = modal.querySelector('.modal-video');
+    const abrirModal = (url, id) => {
+      cajaVideo.innerHTML = embed(url, id) +
+        `<a class="video-enlace" href="${url}" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i>${t('contenido.mas')}</a>`;
+      modal.hidden = false;
+      requestAnimationFrame(() => modal.classList.add('abierto'));
+      document.body.style.overflow = 'hidden';
+      cargarScriptTikTok();
+    };
+    const cerrarModal = () => {
+      modal.classList.remove('abierto');
+      document.body.style.overflow = '';
+      setTimeout(() => { modal.hidden = true; cajaVideo.innerHTML = ''; }, 350);
+    };
+    document.querySelectorAll('.btn-presentacion').forEach(b =>
+      b.addEventListener('click', () => abrirModal(b.dataset.url, b.dataset.id)));
+    modal.querySelectorAll('[data-cerrar]').forEach(el => el.addEventListener('click', cerrarModal));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) cerrarModal(); });
 
     // ===== Aparición al hacer scroll (una sola vez) =====
     const aRevelar = document.querySelectorAll('.reveal, .reveal-tarjeta, .reveal-cta, .reveal-col');
